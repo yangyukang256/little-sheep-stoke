@@ -1,16 +1,81 @@
-# React + Vite
+# 🐑 小羊股票通
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> 一款面向中国 A 股投资者的轻量级股票查看工具
 
-Currently, two official plugins are available:
+## 📸 功能一览
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| 功能 | 说明 |
+|:----|:------|
+| 🏠 **首页** | 上证/深证/创业板三大指数 + 热门股票列表 + 板块切换 |
+| 📊 **个股详情** | 实时行情卡片 + ECharts K 线图（日K/周K/月K）+ 成交量柱状图 |
+| ⭐ **自选股** | 添加/删除收藏，数据自动保存到浏览器本地 |
+| 🏆 **排行榜** | 涨幅榜/跌幅榜/成交量榜，支持按板块筛选 |
 
-## React Compiler
+## 🛠️ 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| 技术 | 作用 |
+|:----|:------|
+| **React 19** | 前端框架 |
+| **Vite** | 构建工具 |
+| **ECharts** | K 线图绘制 |
+| **Ant Design** | UI 组件库 |
+| **Zustand** | 状态管理（自选股数据） |
+| **React Router** | 页面导航 |
 
-## Expanding the Oxlint configuration
+## 📡 数据来源
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| 数据源 | 优先级 | 说明 |
+|:------|:-----:|:------|
+| **腾讯财经 API** | 🥇 主力 | 最稳定的免费数据源 |
+| **东方财富 API** | 🥈 备用 | 当腾讯不可用时自动切换 |
+| **模拟数据** | 🥉 兜底 | 前两者都失败时展示模拟数据 |
+
+所有数据均来自**公开免费接口**，无需注册、无需付费。
+
+## 🚀 快速开始
+
+```bash
+# 1. 进入项目目录
+cd little-sheep-stock
+
+# 2. 安装依赖（国内镜像源）
+npm install --registry=https://registry.npmmirror.com
+
+# 3. 启动开发服务器
+npm run dev
+
+# 4. 打开浏览器访问
+# http://localhost:5173
+```
+
+## 📁 项目结构
+
+```
+src/
+├── api/stock.js          # 数据接口层
+├── pages/
+│   ├── Home.jsx          # 首页
+│   ├── StockDetail.jsx   # 个股详情
+│   ├── Favorites.jsx     # 自选股
+│   └── Ranking.jsx       # 排行榜
+├── stores/
+│   └── favoritesStore.js # 自选股状态管理
+├── router/index.jsx      # 路由配置
+├── App.jsx               # 主布局
+├── index.css             # 全局样式
+└── main.jsx              # 入口文件
+```
+
+## 🎨 配色
+
+| 用途 | 颜色 |
+|:----|:----:|
+| 🔴 上涨 | `#E60012` |
+| 🟢 下跌 | `#00AB55` |
+| ⚪ 背景 | `#F5F6FA` |
+
+## 📋 待优化
+
+- [ ] 个股基本面（总市值、流通市值）数据修复
+- [ ] 股票搜索功能
+- [ ] 深色模式
