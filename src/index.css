@@ -1,0 +1,103 @@
+/* 小羊股票通 - 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F5F6FA;
+  color: #333;
+}
+
+/* 上涨红色 */
+.up { color: #E60012 !important; }
+/* 下跌绿色 */
+.down { color: #00AB55 !important; }
+/* 平盘灰色 */
+.flat { color: #999 !important; }
+
+/* 卡片样式 */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* 价格大字 */
+.price-large {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 价格中字 */
+.price-mid {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tag-red { background: #FFF0F0; color: #E60012; }
+.tag-green { background: #E8F8F0; color: #00AB55; }
+.tag-blue { background: #E6F7FF; color: #1890FF; }
+
+/* 表格数字对齐 */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 2px;
+}
+
+/* loading */
+.loading {
+  text-align: center;
+  padding: 40px 0;
+  color: #999;
+  font-size: 14px;
+}
+
+/* 板块标签按钮 */
+.board-tag {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #666;
+  transition: all 0.2s;
+}
+.board-tag.active {
+  background: #E60012;
+  color: #fff;
+  border-color: #E60012;
+}
+.board-tag:hover:not(.active) {
+  border-color: #E60012;
+  color: #E60012;
+}
